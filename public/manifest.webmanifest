@@ -1,0 +1,17 @@
+{
+  "name": "MediFlow",
+  "short_name": "MediFlow",
+  "description": "Ambient AI medical scribe for doctors",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

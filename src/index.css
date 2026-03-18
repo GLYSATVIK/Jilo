@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-card p-4;
+  }
+
+  .btn-primary {
+    @apply bg-doctor text-white font-semibold rounded-2xl px-6 py-3.5 
+    active:scale-95 transition-all duration-150 shadow-fab 
+    hover:bg-doctor-dark disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-surface text-slate-700 font-medium rounded-2xl px-5 py-3 
+    border border-slate-200 active:scale-95 transition-all duration-150 
+    hover:bg-slate-100 disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply bg-recording text-white font-semibold rounded-2xl px-6 py-3.5 
+    active:scale-95 transition-all duration-150 
+    hover:bg-recording-dark disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply text-slate-500 font-medium rounded-xl px-4 py-2.5 
+    active:scale-95 transition-all duration-150 hover:bg-slate-100;
+  }
+
+  .input-field {
+    @apply w-full border border-slate-200 rounded-xl px-4 py-3 text-slate-800 
+    focus:outline-none focus:ring-2 focus:ring-doctor/30 focus:border-doctor 
+    bg-white transition-all duration-150 placeholder:text-slate-400;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2;
+  }
+
+  .chip {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  }
+}
+
+/* --- Recording screen --- */
+.waveform-bar {
+  width: 4px;
+  border-radius: 4px;
+  background: #DC2626;
+  animation: waveform 0.5s ease-in-out infinite alternate;
+}
+
+.waveform-bar:nth-child(2) { animation-delay: 0.1s; }
+.waveform-bar:nth-child(3) { animation-delay: 0.2s; }
+.waveform-bar:nth-child(4) { animation-delay: 0.3s; }
+.waveform-bar:nth-child(5) { animation-delay: 0.4s; }
+.waveform-bar:nth-child(6) { animation-delay: 0.15s; }
+.waveform-bar:nth-child(7) { animation-delay: 0.25s; }
+.waveform-bar:nth-child(8) { animation-delay: 0.05s; }
+
+/* --- Screen transitions --- */
+.screen-enter {
+  animation: slide-up 0.3s ease-out forwards;
+}
+
+/* --- Bottom sheet --- */
+.bottom-sheet-overlay {
+  @apply fixed inset-0 bg-black/40 z-40 backdrop-blur-sm;
+  animation: fade-in 0.2s ease-out;
+}
+
+.bottom-sheet {
+  @apply fixed bottom-0 left-0 right-0 bg-white rounded-t-3xl z-50 
+  max-h-[85vh] overflow-y-auto;
+  animation: slide-up 0.3s ease-out;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+
+/* --- Processing dots --- */
+.dot-pulse {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2563EB;
+  animation: dot-pulse 1.4s ease-in-out infinite;
+}
+
+.dot-pulse:nth-child(2) { animation-delay: 0.2s; }
+.dot-pulse:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dot-pulse {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* --- Speaker label colors --- */
+.speaker-doctor {
+  @apply text-doctor font-semibold;
+}
+
+.speaker-patient {
+  @apply text-patient font-semibold;
+}
+
+/* --- Editable field highlight --- */
+.editable-active {
+  @apply ring-2 ring-doctor/30 border-doctor bg-doctor-light/30;
+}
